@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="NutriScan_Pro_Icon.png" alt="NutriScan Logo" width="96" />
+<img src="docs/assets/logo.png" alt="NutriScan Logo" width="96" />
 
 # 🥑 NutriScan
 
@@ -16,7 +16,15 @@
 
 **NutriScan** is an offline-first, privacy-focused Android nutrition and food-safety assistant. It evaluates packaged foods, ingredient labels, and daily meals against a user's personal medical profile—checking for **Type-2 Diabetes, Hypertension, Celiac Disease, Veganism, food allergies, and prescription drug-nutrient interactions**.
 
-All clinical scoring and prompt sanitization execute locally inside a compiled **C++17 NDK engine (`libnutriscan_native.so`)**, while all external database lookups and LLM integrations are isolated on a **Cloudflare Workers + D1 edge backend (`worker.js`)** so zero third-party API keys reside inside the Android APK.
+All clinical scoring and prompt sanitization execute locally inside a compiled **C++17 NDK engine (`libnutriscan_native.so`)**, while all external database lookups and LLM integrations are isolated on a **Cloudflare Workers + D1 edge backend (`backend/worker.js`)** so zero third-party API keys reside inside the Android APK.
+
+---
+
+## App Interface Showcase
+
+| Home Dashboard | Diagnostic Verdict | Weekly Insights | Clinical Profile & Bio-Filters |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/home_redesign.png" alt="Home Dashboard" width="210" /> | <img src="docs/screenshots/scan_detail_goodfit.png" alt="Diagnostic Verdict" width="210" /> | <img src="docs/screenshots/insights_redesign.png" alt="Weekly Insights" width="210" /> | <img src="docs/screenshots/about_screen.png" alt="Clinical Bio-Filters" width="210" /> |
 
 ---
 
@@ -30,7 +38,7 @@ All clinical scoring and prompt sanitization execute locally inside a compiled *
 flowchart LR
     A["CameraX + ML Kit\n(Barcode TFLite / OCR / Photo)"] --> B["SecurityQueue.cpp\n(Regex Shield & 8KB Clamp)"]
     C["Universal Search / Nutri AI Chat"] --> B
-    B -->|"HTTPS (Zero Client Secrets)"| D["Cloudflare Worker\n(worker.js)"]
+    B -->|"HTTPS (Zero Client Secrets)"| D["Cloudflare Worker\n(backend/worker.js)"]
     D -->|"Cache Hit"| E["Cloudflare D1 SQL\n(nutriscan-db)"]
     D -->|"D1 Miss"| F["Open Food Facts API v2"]
     D -->|"Unindexed / Chat"| G["3-Tier AI Router\n(TokenHarbor -> Workers AI -> Pollinations)"]
@@ -50,7 +58,7 @@ flowchart LR
 | **Live Barcode Scanner (Mode 0)** | `CameraBarcodeScanner.kt` + ML Kit | 60 FPS CameraX preview with bundled TFLite models (`libbarhopper_v3.so`) decoding EAN-13, EAN-8, UPC-A, UPC-E, and Code 128 barcodes. |
 | **Smart OCR Camera (Mode 1)** | `ScanSheet.kt` + ML Kit TextRecognition | Extracts printed ingredient panels and nutrition facts tables live or via manual shutter capture, with local regex table parsing fallback. |
 | **Plate Photo Capture** | `FoodPhotoCaptureView` | Captures unpackaged meal photos directly from the scanner sheet with low-light torch control. |
-| **3-Tier Product Resolution** | `NutriScanService.kt` + `worker.js` | Checks Cloudflare D1 `products` -> Open Food Facts API v2 -> AI JSON extraction (with kJ-to-kcal normalization) -> offline certified brand catalog fallback. |
+| **3-Tier Product Resolution** | `NutriScanService.kt` + `backend/worker.js` | Checks Cloudflare D1 `products` -> Open Food Facts API v2 -> AI JSON extraction (with kJ-to-kcal normalization) -> offline certified brand catalog fallback. |
 | **Live Food Search** | `ScanScreen.kt` + `GET /api/food/search` | Autocomplete product search backed by D1 and Open Food Facts. |
 
 ### 2. Allergen, Drug-Nutrient & Medical Profile Matching
@@ -78,19 +86,19 @@ flowchart LR
 - **Scheduled Health Reminders (`NotificationReminderScreen.kt`):** Manages Meal, Hydration, Audit, and Custom timed reminders with `All` / `Pending` / `Completed` filters.
 - **Weekly Metabolic Insights (`InsightsScreen.kt`):** Visualizes weekly scan counts, allergens avoided, 4-layer caloric trajectory bars, NOVA 1–4 distribution, sodium exposure benchmarks, and Dietitian Report export.
 
-### 4. Side-by-Side Product Comparison & Diagnostic Cards
+### 4. Product Nutritional Comparison & Diagnostic Cards
 - **Modular Diagnostic Suite (`DiagnosticCards.kt`):**
   - `DiagnosticVerdictBanner` & `ScoreDialCard` (`GOOD_FIT` / `CAUTION` / `AVOID` + NOVA badge)
   - `WhyThisMatchesCard` (profile-specific medical rationale)
   - `NutritionalAnalysisDeck` (Calories, Sugars, Protein, Sodium per 100g)
   - `XRayCard` (layer-by-layer nutrient density breakdown)
   - `ForensicIngredientsBreakdown` & `AiIntelligenceCard`
-- **Healthier Swap & Side-by-Side Comparison:** `SafeSubstitutesCard` surfaces clean-label alternatives with nutritional deltas inside the scan result sheet, while the prototype module (`NutriScan/`) includes a dedicated side-by-side `ComparisonScreen.kt`.
+- **Healthier Alternative Comparison (`SafeSubstitutesCard`):** Recommends clean-label swaps alongside explicit nutritional deltas (calories, sugar, sodium, protein, and NOVA group) when scanning processed or flagged items.
 
 ### 5. AI Nutrition Chat & Recipe Advisor
 - **Synchronized Inline & Fullscreen Chat:** `MorphingSearchAiCard` on the Home screen and fullscreen `NutriAiChatScreen.kt` share a unified `aiChatHistory` state with Markdown formatting (`MarkdownText.kt`).
 - **Privacy-Preserving Clinical Context:** `CloudflareClient.querySmartAdvisor()` sanitizes queries in C++ and attaches only anonymized health goals, conditions, allergies, and prescriptions (zero device IDs or PII).
-- **3-Tier Edge AI Fallback (`worker.js`):**
+- **3-Tier Edge AI Fallback (`backend/worker.js`):**
   1. **Primary:** TokenHarbor (`deepseek-v4-flash:free`)
   2. **Secondary:** Cloudflare Workers AI (`@cf/meta/llama-3.2-3b-instruct`, `@cf/meta/llama-3-8b-instruct`, `@cf/mistral/mistral-7b-instruct-v0.2`)
   3. **Tertiary:** Pollinations AI (`openai-fast`)
@@ -108,7 +116,7 @@ flowchart LR
 
 ## Backend API Endpoints & Database Schema
 
-### Cloudflare Worker Endpoints (`worker.js`)
+### Cloudflare Worker Endpoints (`backend/worker.js`)
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -124,7 +132,7 @@ flowchart LR
 ### Database Tables
 
 <details>
-<summary><strong>Cloudflare D1 Schema (<code>cloudflare_d1_schema.sql</code>) &amp; Local SQLite Vault (<code>NutriDatabase.kt</code>)</strong></summary>
+<summary><strong>Cloudflare D1 Schema (<code>backend/cloudflare_d1_schema.sql</code>) &amp; Local SQLite Vault (<code>NutriDatabase.kt</code>)</strong></summary>
 
 #### Cloudflare D1 (`nutriscan-db`)
 | Table | Purpose | Key Columns |
@@ -155,20 +163,21 @@ flowchart LR
 | **Native Core** | C++17, Android NDK (`27.0.12077973`), CMake `3.22.1+` (`-O3`), JNI (`libnutriscan_native.so`) |
 | **Auth & Networking** | Google Play Services Auth `21.2.0`, OkHttp `4.12.0`, Kotlin Coroutines `1.8.1` |
 | **Local Storage** | Android `SQLiteOpenHelper` (`nutriscan_vault.db`) |
-| **Edge Backend** | Cloudflare Workers (`worker.js`), Wrangler CLI |
-| **Cloud Database** | Cloudflare D1 (`cloudflare_d1_schema.sql`, `seed_products.sql`) |
+| **Edge Backend** | Cloudflare Workers (`backend/worker.js`), Wrangler CLI |
+| **Cloud Database** | Cloudflare D1 (`backend/cloudflare_d1_schema.sql`, `backend/seed_products.sql`) |
 | **AI Providers** | TokenHarbor (`deepseek-v4-flash:free`), Cloudflare Workers AI, Pollinations AI |
 
 ---
 
-## Folder Structure
+## Repository Structure
 
 ```text
 nutriscan/
-├── app/
-│   ├── build.gradle                         # Android app module (SDK 24-34, CMake/NDK, Compose)
+├── app/                                     # Native Android Client (Gradle Application Module)
+│   ├── build.gradle                         # SDK 24-34, CMake/NDK, Compose & ML Kit dependencies
+│   ├── proguard-rules.pro                   # Release shrinking & obfuscation rules
 │   └── src/main/
-│       ├── AndroidManifest.xml              # App permissions & MainActivity config
+│       ├── AndroidManifest.xml              # App permissions & MainActivity configuration
 │       ├── cpp/                             # Native C++17 NDK engine (NutriScorer, SecurityQueue, JNI)
 │       └── java/com/nutriscan/app/
 │           ├── MainActivity.kt              # App entry point
@@ -177,18 +186,27 @@ nutriscan/
 │           ├── nativecore/                  # NativeEngine JNI wrapper
 │           ├── network/                     # CloudflareClient & NutriScanService
 │           └── ui/                          # Compose screens, SplashScreen, PermissionGate, components
-├── docs/
-│   └── architecture.svg                     # Multi-tier system architecture diagram
-├── NutriScan/                               # Early prototype Android module (includes ComparisonScreen)
-├── gradle/                                  # Gradle wrapper
+├── backend/                                 # Cloudflare Workers & D1 Edge Layer
+│   ├── worker.js                            # Edge API router & 3-tier AI fallback
+│   ├── wrangler.toml                        # Cloudflare Worker, AI & D1 database bindings
+│   ├── cloudflare_d1_schema.sql             # Cloudflare D1 relational schema
+│   └── seed_products.sql                    # Sample product seed data for D1
+├── docs/                                    # Architecture Diagrams & Visual Showcase
+│   ├── architecture.svg                     # Multi-tier system architecture diagram
+│   ├── assets/
+│   │   └── logo.png                         # NutriScan brand icon
+│   └── screenshots/                         # Production UI screenshots
+│       ├── home_redesign.png
+│       ├── scan_detail_goodfit.png
+│       ├── insights_redesign.png
+│       └── about_screen.png
+├── gradle/                                  # Gradle wrapper binaries & properties
 ├── build.gradle                             # Root Gradle build configuration
 ├── settings.gradle                          # Gradle project settings
-├── worker.js                                # Cloudflare Worker edge router & 3-tier AI fallback
-├── wrangler.toml                            # Cloudflare Worker & D1/AI bindings
-├── cloudflare_d1_schema.sql                 # Cloudflare D1 relational schema
-├── seed_products.sql                        # Sample product seed data for D1
+├── gradle.properties                        # JVM & AndroidX configuration
+├── gradlew / gradlew.bat                    # Gradle wrapper scripts
 ├── .env.example                             # Environment variable template
-├── .gitignore                               # Git exclusions for secrets, builds, APKs & temp files
+├── .gitignore                               # Git exclusions for secrets, builds, APKs & scratch files
 └── README.md                                # Project documentation
 ```
 
@@ -198,31 +216,33 @@ nutriscan/
 
 ### 1. Environment Variables & Secrets
 
-1. Copy `.env.example` to `.env` and `.dev.vars` (used by Cloudflare Wrangler for local development):
+1. Copy `.env.example` to `.env` at the root and `backend/.dev.vars` for local Cloudflare Wrangler development:
    ```bash
    cp .env.example .env
-   cp .env.example .dev.vars
+   cp .env.example backend/.dev.vars
    ```
-2. Add your API key inside `.env` and `.dev.vars`:
+2. Set your API key in `.env` and `backend/.dev.vars`:
    ```env
    TOKEN_HARBOR_API_KEY=your_token_harbor_api_key_here
    ```
-3. For production Cloudflare Workers deployment, store the secret securely via Wrangler:
+3. For production Cloudflare Workers deployment, store the secret securely from `backend/`:
    ```bash
+   cd backend
    npx wrangler secret put TOKEN_HARBOR_API_KEY
    ```
 
 > **Security Note:** `.env`, `.dev.vars`, and `local.properties` are ignored in `.gitignore` and must never be committed.
 
-### 2. Cloudflare Worker & D1 Backend
+### 2. Cloudflare Worker & D1 Backend (`backend/`)
 
 1. Install Wrangler CLI and authenticate:
    ```bash
    npm install -g wrangler
    wrangler login
    ```
-2. Create or link your D1 database (`nutriscan-db` in `wrangler.toml`) and apply the schema + seed data:
+2. Navigate to `backend/`, initialize the D1 database schema (`nutriscan-db` in `backend/wrangler.toml`), and apply optional seed data:
    ```bash
+   cd backend
    wrangler d1 execute nutriscan-db --file=./cloudflare_d1_schema.sql
    wrangler d1 execute nutriscan-db --file=./seed_products.sql
    ```
@@ -232,12 +252,12 @@ nutriscan/
    wrangler deploy
    ```
 
-### 3. Android App
+### 3. Android App (`app/`)
 
-1. Open the root `nutriscan/` folder in **Android Studio** (JDK 17, Android SDK 34, NDK `27.0.12077973`, CMake `3.22.1+`).
+1. Open the root `nutriscan/` directory in **Android Studio** (JDK 17, Android SDK 34, NDK `27.0.12077973`, CMake `3.22.1+`).
 2. Ensure `local.properties` points to your local Android SDK path (`sdk.dir=...`).
 3. If using your own deployed Worker, update `BASE_URL` in `app/src/main/java/com/nutriscan/app/network/CloudflareClient.kt`.
-4. Build the debug APK via Gradle:
+4. Build the debug APK from the repository root:
    ```bash
    ./gradlew assembleDebug
    ```

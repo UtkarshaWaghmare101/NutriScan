@@ -96,9 +96,9 @@
   <rect x="422" y="120" width="282" height="338" rx="10" fill="#162235" stroke="#F59E0B" stroke-width="1.2"/>
   <rect x="422" y="120" width="282" height="30" rx="10" fill="url(#cfHeader)"/>
   <rect x="422" y="138" width="282" height="12" fill="url(#cfHeader)"/>
-  <text x="436" y="140" class="font-sans box-title">Cloudflare Worker (worker.js)</text>
+  <text x="436" y="140" class="font-sans box-title">Cloudflare Worker (backend/worker.js)</text>
   <text x="436" y="170" class="font-sans box-item" font-weight="700" fill="#FDE68A">Zero-Secret Client Isolation</text>
-  <text x="436" y="190" class="font-sans box-muted">Secrets via env.TOKEN_HARBOR_API_KEY (.dev.vars)</text>
+  <text x="436" y="190" class="font-sans box-muted">Secrets via env.TOKEN_HARBOR_API_KEY (backend/.dev.vars)</text>
 
   <line x1="436" y1="204" x2="690" y2="204" stroke="#334155" stroke-width="1"/>
   <text x="436" y="224" class="font-mono box-item">GET  /health · /api/avatars</text>
@@ -112,14 +112,14 @@
 
   <text x="436" y="406" class="font-sans box-item">• CORS + kJ-to-kcal normalization</text>
   <text x="436" y="426" class="font-sans box-item">• Auto-caches resolved foods into D1</text>
-  <text x="436" y="446" class="font-sans box-muted">Configured via wrangler.toml (DB + AI bindings)</text>
+  <text x="436" y="446" class="font-sans box-muted">Configured via backend/wrangler.toml (DB + AI bindings)</text>
 
   <!-- Box 5: Cloudflare D1 -->
   <rect x="422" y="476" width="282" height="146" rx="10" fill="#162235" stroke="#F59E0B" stroke-width="1.2"/>
   <rect x="422" y="476" width="282" height="28" rx="10" fill="#B45309"/>
   <rect x="422" y="492" width="282" height="12" fill="#B45309"/>
   <text x="436" y="495" class="font-sans box-title">Cloudflare D1 SQL (nutriscan-db)</text>
-  <text x="436" y="522" class="font-sans box-item">• users (Google ID, email, avatar)</text>
+  <text x="436" y="522" class="font-sans box-item">• users · medical_profiles (backend/cloudflare_d1_schema.sql)</text>
   <text x="436" y="542" class="font-sans box-item">• medical_profiles (conditions, Rx, allergies)</text>
   <text x="436" y="562" class="font-sans box-item">• scans (clinical audit history)</text>
   <text x="436" y="582" class="font-sans box-item">• meals (daily calorie &amp; macro diary)</text>
@@ -191,3 +191,4 @@
   <rect x="706" y="336" width="62" height="18" rx="4" fill="#0F172A"/>
   <text x="737" y="349" text-anchor="middle" class="font-sans edge-label" fill="#60A5FA">LLM API</text>
 </svg>
+

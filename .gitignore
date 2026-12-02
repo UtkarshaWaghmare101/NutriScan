@@ -41,8 +41,20 @@ wrangler.toml.local
 dist/
 
 # ==========================================
-# Python, Scripts, Logs & Temp Test Files
+# Non-Production, College, Prototype & Scratch Artifacts
 # ==========================================
+Demo/
+Planning/
+piccc/
+stitch_nutriscan_android_ui_redesign/
+NutriScan/
+*.pdf
+generate_*.py
+render_icon.py
+NUTRISCAN_*.txt
+NUTRISCAN_CONVERSATION_CHATS_HISTORY.md
+PROJECT_STATE_CHECKPOINT.md
+/*.png
 __pycache__/
 *.pyc
 *.ps1
@@ -51,15 +63,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .temp_*
-NUTRISCAN_CONVERSATION_CHATS_HISTORY.md
-NUTRISCAN_NUCLEAR_FEATURE_ANALYSIS.txt
-PROJECT_STATE_CHECKPOINT.md
 new recipe output.txt
 new_recipe_output.txt
 recipe_test_result.txt
 smart_recipe_test.txt
-live_screen*.png
-live_*.png
-screencap_*.png
 test_product.json
-
