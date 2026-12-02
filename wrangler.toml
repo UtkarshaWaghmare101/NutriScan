@@ -1,0 +1,11 @@
+name = "nutriscan"
+main = "worker.js"
+compatibility_date = "2024-04-05"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nutriscan-db"
+database_id = "623b7747-cc4e-4431-87ba-3f667b82e0d6"

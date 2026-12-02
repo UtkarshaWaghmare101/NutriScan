@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="100%">
+    <style>
+        .flow-line { stroke-dasharray: 8; animation: dash 3s linear infinite; }
+        @keyframes dash { to { stroke-dashoffset: -24; } }
+        text { font-family: 'Nunito', sans-serif, Arial; }
+    </style>
+    <!-- simplified logic architecture -->
+    <rect x="100" y="50" width="200" height="150" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+    <text x="200" y="100" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Client Layer</text>
+    <text x="200" y="130" font-size="12" text-anchor="middle" fill="#64748b">React Native (Zero-Lag UI)</text>
+    
+    <rect x="400" y="50" width="200" height="150" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+    <text x="500" y="100" font-size="18" font-weight="bold" text-anchor="middle" fill="#065f46">Data Layer</text>
+    <text x="500" y="130" font-size="12" text-anchor="middle" fill="#64748b">Firebase &amp; OpenFoodFacts</text>
+
+    <rect x="700" y="50" width="200" height="150" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
+    <text x="800" y="100" font-size="18" font-weight="bold" text-anchor="middle" fill="#b45309">Intelligence</text>
+    <text x="800" y="130" font-size="12" text-anchor="middle" fill="#64748b">Gemini Multimodal API</text>
+
+    <path d="M 300 125 L 400 125" fill="none" stroke="#3b82f6" stroke-width="3" class="flow-line" />
+    <path d="M 600 125 L 700 125" fill="none" stroke="#10b981" stroke-width="3" class="flow-line" />
+    <path d="M 800 200 C 800 280, 200 280, 200 200" fill="none" stroke="#8b5cf6" stroke-width="4" class="flow-line" />
+    <text x="500" y="295" font-size="14" fill="#8b5cf6" font-weight="bold" text-anchor="middle">Final Health JSON Response</text>
+</svg>

@@ -1,0 +1,64 @@
+# ==========================================
+# Secrets & Environment Variables
+# ==========================================
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.jks
+*.keystore
+
+# ==========================================
+# Android & Gradle
+# ==========================================
+local.properties
+build/
+*/build/
+.gradle/
+*/.gradle/
+.cxx/
+*/.cxx/
+.externalNativeBuild/
+*/.externalNativeBuild/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.iml
+.idea/
+.kotlin/
+*.hprof
+
+# ==========================================
+# Node.js & Cloudflare Wrangler
+# ==========================================
+node_modules/
+.wrangler/
+wrangler.toml.local
+dist/
+
+# ==========================================
+# Python, Scripts, Logs & Temp Test Files
+# ==========================================
+__pycache__/
+*.pyc
+*.ps1
+*.exe
+.vscode/
+.DS_Store
+Thumbs.db
+.temp_*
+NUTRISCAN_CONVERSATION_CHATS_HISTORY.md
+PROJECT_STATE_CHECKPOINT.md
+new recipe output.txt
+new_recipe_output.txt
+recipe_test_result.txt
+smart_recipe_test.txt
+live_screen*.png
+live_*.png
+screencap_*.png
+test_product.json
+

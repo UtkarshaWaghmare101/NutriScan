@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;min-height:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-container": "#295c81", "error-container": "#ffdad6", "on-secondary-fixed-variant": "#114b6e", "surface-dim": "#d9dad8", "primary": "#00513b", "surface-container": "#edeeec", "inverse-surface": "#2e3130", "primary-fixed-dim": "#85d7b5", "surface-bright": "#f8faf7", "on-primary-fixed": "#002116", "surface-container-lowest": "#ffffff", "inverse-on-surface": "#f0f1ef", "on-background": "#191c1b", "on-secondary": "#ffffff", "primary-fixed": "#a0f3d1", "tertiary-fixed-dim": "#ffb68e", "secondary": "#306387", "surface-container-highest": "#e1e3e1", "surface-tint": "#0b6b50", "on-secondary-fixed": "#001e31", "secondary-fixed-dim": "#9cccf6", "surface-container-low": "#f2f4f2", "secondary-container": "#a4d4fe", "surface": "#f8faf7", "tertiary": "#763300", "secondary-fixed": "#cce5ff", "on-surface": "#191c1b", "on-tertiary-container": "#ffceb5", "on-primary-fixed-variant": "#00513b", "outline-variant": "#bec9c2", "on-error-container": "#93000a", "on-tertiary-fixed-variant": "#763300", "on-tertiary-fixed": "#331200", "error": "#ba1a1a", "tertiary-container": "#9b4500", "background": "#f8faf7", "tertiary-fixed": "#ffdbca", "surface-container-high": "#e7e9e6", "inverse-primary": "#85d7b5", "on-error": "#ffffff", "primary-container": "#0a6b50", "outline": "#6f7a73", "on-primary-container": "#96e8c6", "on-primary": "#ffffff", "surface-variant": "#e1e3e1", "on-tertiary": "#ffffff", "on-surface-variant": "#3f4944" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin": "1.25rem", "space-lg": "1.25rem", "gutter": "1.25rem", "space-sm": "0.5rem", "margin-tablet": "2rem", "space-2xl": "2rem", "gutter-tablet": "1.5rem", "space-xl": "1.5rem", "space-md": "1rem", "space-xs": "0.25rem" }, fontFamily: { "label-lg": ["Inter"], "headline-md": ["Inter"], "headline-sm": ["Inter"], "headline-lg": ["Inter"], "display-lg": ["Inter"], "body-lg": ["Inter"], "label-md": ["Inter"], "display-lg-mobile": ["Inter"], "metric-value": ["Inter"], "label-sm": ["Inter"], "title-lg": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"] }, fontSize: { "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "metric-value": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="w-full h-6 px-margin flex items-center justify-between text-on-surface select-none"><span class="font-label-sm text-label-sm font-semibold tracking-normal">09:41</span><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">wifi</span><span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span><span class="material-symbols-outlined text-[18px]">battery_full</span></div></div><div class="h-14 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0 flex-1"><button aria-label="Navigate Back" class="w-11 h-11 -ml-2 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface truncate pr-space-xs">Allergies &amp; Sensitivities</h1></div><div class="flex items-center gap-1 shrink-0"><button aria-label="Clinical Information and Guidelines" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">info</span></button><button aria-label="Save Changes" class="w-11 h-11 rounded-full flex items-center justify-center text-primary hover:bg-primary/10 transition-colors" type="button"><span class="material-symbols-outlined text-[24px]">check</span></button><div class="w-8 h-8 ml-1 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full bg-surface pt-20 pb-12 px-margin flex flex-col"><div class="flex flex-col w-full pb-8">
+<!-- Telemetry Banner -->
+<section class="bg-surface-container-low rounded-xl p-space-md mb-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Active Engine v4.2</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">Telemetry Real-time</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+      Cross-referencing live scans, micronutrient densities, and botanical extracts against clinical pharmacological contraindications and metabolic absorption pathways.
+    </p>
+</section>
+<!-- Section Title -->
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Active Regimen</h2>
+<span class="font-label-sm text-label-sm bg-primary/10 text-primary px-2 py-0.5 rounded-full font-semibold">2 Tracked</span>
+</div>
+<button class="font-label-md text-label-md text-primary font-semibold hover:opacity-80 transition-opacity" type="button">
+      History
+    </button>
+</div>
+<!-- Prescription Cards List -->
+<div class="flex flex-col gap-space-md mb-space-xl">
+<!-- Medication 1: Lisinopril -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<!-- Drug Header -->
+<div class="flex items-start justify-between mb-space-xs">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[22px]">medication</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-title-lg text-title-lg text-on-surface truncate">Lisinopril 10mg</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Oral Tablet • Daily, Morning with Water</p>
+</div>
+</div>
+<button aria-label="More options for Lisinopril" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<!-- Class & Diagnostic Status -->
+<div class="flex flex-wrap items-center gap-1.5 mb-space-sm pt-1">
+<span class="font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-medium">ACE Inhibitor</span>
+<span class="font-label-sm text-label-sm bg-error-container text-on-error-container px-2 py-0.5 rounded font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+          1 Moderate Conflict Active
+        </span>
+</div>
+<!-- Drug-Food Interception Highlights -->
+<div class="bg-surface-container-low rounded-lg p-space-sm mb-space-sm flex flex-col gap-space-xs">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5">crisis_alert</span>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Potassium Surveillance (Hyperkalemia Risk)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-tight mt-0.5">Automated caution flags active for KCl salt substitutes, concentrated dried fruits, and high-potassium botanical extracts.</p>
+</div>
+</div>
+<div class="flex items-start gap-2 pt-1.5 border-t border-surface-container">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">spa</span>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Botanical: Licorice Root (Glycyrrhizin)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-tight mt-0.5">Antagonizes hypotensive action. Direct ingestion suppression enabled.</p>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+          Take consistently w/ water
+        </span>
+<button class="font-label-md text-label-md text-primary font-semibold px-2.5 py-1 rounded-lg hover:bg-surface-container transition-colors" type="button">
+          Adjust Schedule
+        </button>
+</div>
+</article>
+<!-- Medication 2: Levothyroxine -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<!-- Drug Header -->
+<div class="flex items-start justify-between mb-space-xs">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[22px]">pill</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-title-lg text-title-lg text-on-surface truncate">Levothyroxine 50mcg</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Oral Tablet • Daily, 30m Before Breakfast</p>
+</div>
+</div>
+<button aria-label="More options for Levothyroxine" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<!-- Class & Diagnostic Status -->
+<div class="flex flex-wrap items-center gap-1.5 mb-space-sm pt-1">
+<span class="font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-medium">Thyroid Hormone</span>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5 rounded font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">timer</span>
+          Absorption Window Protocol
+        </span>
+</div>
+<!-- Critical Interactions -->
+<div class="bg-surface-container-low rounded-lg p-space-sm mb-space-sm flex flex-col gap-space-xs">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">science</span>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Calcium &amp; Iron Chelation</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-tight mt-0.5">Binds in gut and drops absorption up to 50%. Enforces a strict 4-hour spacing window on fortified plant milks and supplements.</p>
+</div>
+</div>
+<div class="flex items-start gap-2 pt-1.5 border-t border-surface-container">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] shrink-0 mt-0.5">grain</span>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Soy &amp; High Dietary Fiber</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-tight mt-0.5">Decreases hormonal bioavailability; consistent morning spacing advised.</p>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">hourglass_top</span>
+          4-Hour clearance lock
+        </span>
+<button class="font-label-md text-label-md text-primary font-semibold px-2.5 py-1 rounded-lg hover:bg-surface-container transition-colors" type="button">
+          Adjust Schedule
+        </button>
+</div>
+</article>
+</div>
+<!-- Live Interception Log (Forensic Evidence) -->
+<section class="mb-space-xl">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-error text-[18px]">verified_user</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Interceptions</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Live Audit</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up photograph of an organic whole food snack bar wrapper with botanical licorice extract listed under the ingredients label, captured in clean studio lighting with clinical clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD42IO4Vf3J60R3JbFLkl2Q2rrm7t24smAjOR74_025SIfSo03DPoFtVoLIYiH6xYv9X7TeHWdKT_XLiJZ_mztsZcDXfcEoRUO6sl6zFb5H7CLcdGOUOJ6orJbSQNCY-RduCBAaWp-IuqA6DVdY1N_tjnfz1MXffkTgplWxan9TYci7Jwp085eHBOlz5P4W60jytH5kv5FJFfZkcD5lA-YGViU0Q1grSj7-Jo0BAj0I"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="font-title-lg text-title-lg text-on-surface truncate">Nature's Pantry Artisan Bar</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">Oct 24</span>
+</div>
+<p class="font-body-sm text-body-sm text-error font-medium mt-0.5">Licorice Extract Detected (Glycyrrhizin)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">
+            Contraindicated with Lisinopril 10mg. Suppressed from safe meal recommendation logs.
+          </p>
+<div class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 bg-surface-container rounded font-label-sm text-label-sm text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[14px] text-primary">check_circle</span>
+            Suppression Applied
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Database & Quick Addition Section -->
+<section class="mb-space-xl">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Pharmacological Directory</h2>
+<!-- Search Bar -->
+<div class="relative w-full mb-space-md">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest rounded-xl font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant shadow-sm focus:outline-none focus:bg-surface-container-lowest" placeholder="Search 8,000+ Rx &amp; OTC medications..." type="text"/>
+</div>
+<!-- Quick Add Chips -->
+<div class="mb-space-md">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-space-xs font-semibold">Common Monitored Classes</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md px-3 py-1.5 rounded-full flex items-center gap-1 transition-colors" type="button">
+<span>Statin</span>
+<span class="text-on-surface-variant text-[11px] font-normal">• Grapefruit</span>
+<span class="material-symbols-outlined text-[16px] text-primary ml-0.5">add</span>
+</button>
+<button class="bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md px-3 py-1.5 rounded-full flex items-center gap-1 transition-colors" type="button">
+<span>Anticoagulant</span>
+<span class="text-on-surface-variant text-[11px] font-normal">• Vitamin K</span>
+<span class="material-symbols-outlined text-[16px] text-primary ml-0.5">add</span>
+</button>
+<button class="bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md px-3 py-1.5 rounded-full flex items-center gap-1 transition-colors" type="button">
+<span>MAOI</span>
+<span class="text-on-surface-variant text-[11px] font-normal">• Tyramine</span>
+<span class="material-symbols-outlined text-[16px] text-primary ml-0.5">add</span>
+</button>
+<button class="bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md px-3 py-1.5 rounded-full flex items-center gap-1 transition-colors" type="button">
+<span>NSAID</span>
+<span class="text-on-surface-variant text-[11px] font-normal">• GI Acidity</span>
+<span class="material-symbols-outlined text-[16px] text-primary ml-0.5">add</span>
+</button>
+<button class="bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md px-3 py-1.5 rounded-full flex items-center gap-1 transition-colors" type="button">
+<span>Metformin</span>
+<span class="text-on-surface-variant text-[11px] font-normal">• B12 / EtOH</span>
+<span class="material-symbols-outlined text-[16px] text-primary ml-0.5">add</span>
+</button>
+</div>
+</div>
+<!-- Add Prescription / Supplement Prominent Tonal Card -->
+<button class="w-full bg-surface-container-low hover:bg-surface-container p-space-md rounded-xl flex items-center justify-between text-left transition-colors" type="button">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[22px]">add</span>
+</div>
+<div>
+<span class="font-title-lg text-title-lg text-on-surface block">Add Prescription or Supplement</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Includes OTC vitamins, herbal extracts &amp; minerals</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</span>
+</button>
+</section>
+<!-- Clinical Reference Disclaimer -->
+<div class="bg-surface-container-low rounded-xl p-space-md mb-space-lg flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0 mt-0.5">clinical_notes</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+      NutriScan drug-food interaction database is calibrated to FDA, BNF, and Micromedex standards. Always consult your prescribing physician before altering dietary regimens.
+    </p>
+</div>
+<!-- Docked Action Button -->
+<div class="w-full pt-space-xs">
+<button class="w-full h-12 bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" id="sync-button" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span>Sync &amp; Re-Calibrate Interactions</span>
+</button>
+<div class="flex items-center justify-center gap-1 mt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+<span>On-device cryptographic clinical vault active</span>
+</div>
+</div>
+</div>
+<script>
+  // Simple micro-interaction for visual feedback on calibration sync
+  document.getElementById('sync-button')?.addEventListener('click', function() {
+    const originalContent = this.innerHTML;
+    this.disabled = true;
+    this.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">sync</span><span>Calibrating Pharmacological Vectors...</span>';
+    setTimeout(() => {
+      this.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Encrypted Vault Synchronized</span>';
+      setTimeout(() => {
+        this.innerHTML = originalContent;
+        this.disabled = false;
+      }, 2000);
+    }, 1200);
+  });
+</script></main><footer class="fixed bottom-0 w-full z-50 pointer-events-none pb-safe"><div class="h-6 flex items-center justify-center pb-2"><div class="w-32 h-1 bg-on-surface/30 rounded-full"></div></div></footer></body></html>
