@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="100%" height="auto" role="img" aria-label="NutriScan Multi-Tier System Architecture Diagram">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#111C2E"/>
+    </linearGradient>
+    <linearGradient id="androidHeader" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="cfHeader" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="aiHeader" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/>
+    </marker>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 21px; font-weight: 700; fill: #F8FAFC; }
+      .subtitle { font-size: 12.5px; font-weight: 500; fill: #94A3B8; }
+      .tier-label { font-size: 11px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; }
+      .box-title { font-size: 14px; font-weight: 700; fill: #F1F5F9; }
+      .box-item { font-size: 11.5px; fill: #CBD5E1; }
+      .box-muted { font-size: 10.5px; fill: #94A3B8; }
+      .edge-label { font-size: 10.5px; font-weight: 600; fill: #E2E8F0; }
+    </style>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect x="0" y="0" width="1100" height="660" rx="16" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="1098" height="658" rx="15" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="font-sans title">NutriScan — Multi-Tier System Architecture</text>
+  <text x="36" y="64" class="font-sans subtitle">Android Jetpack Compose + C++17 NDK Core + Local SQLite Vault ↔ Cloudflare Workers Edge + D1 + Multi-Tier AI</text>
+
+  <!-- Column Group Outlines -->
+  <rect x="24" y="84" width="344" height="552" rx="12" fill="#0F172A" stroke="#1E3A2F" stroke-width="1.5"/>
+  <text x="40" y="106" class="font-sans tier-label" fill="#34D399">CLIENT TIER · ANDROID (COM.UT.NUTRISCAN)</text>
+
+  <rect x="408" y="84" width="310" height="552" rx="12" fill="#0F172A" stroke="#452A11" stroke-width="1.5"/>
+  <text x="424" y="106" class="font-sans tier-label" fill="#FBBF24">EDGE TIER · CLOUDFLARE SERVERLESS</text>
+
+  <rect x="758" y="84" width="318" height="552" rx="12" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="774" y="106" class="font-sans tier-label" fill="#60A5FA">UPSTREAM APIS &amp; AI PROVIDERS</text>
+
+  <!-- ==================== LEFT COLUMN: ANDROID ==================== -->
+  <!-- Box 1: UI & Vision -->
+  <rect x="38" y="120" width="316" height="156" rx="10" fill="#162235" stroke="#10B981" stroke-width="1.2"/>
+  <rect x="38" y="120" width="316" height="30" rx="10" fill="url(#androidHeader)"/>
+  <rect x="38" y="138" width="316" height="12" fill="url(#androidHeader)"/>
+  <text x="52" y="140" class="font-sans box-title">Jetpack Compose UI &amp; Vision Layer</text>
+  <text x="52" y="168" class="font-sans box-item">• Screens: Home, ScanSheet, Insights, History, Profile</text>
+  <text x="52" y="188" class="font-sans box-item">• CameraX + ML Kit (Barcode TFLite + Live OCR)</text>
+  <text x="52" y="208" class="font-sans box-item">• NutriAiChatScreen &amp; Morphing Inline AI Card</text>
+  <text x="52" y="228" class="font-sans box-item">• Auth: Google Sign-In OAuth 2.0 + Guest/Skip Mode</text>
+  <text x="52" y="248" class="font-sans box-muted">App Entry: SplashScreen.kt → HealthOnboardingScreen.kt</text>
+
+  <!-- Box 2: Native C++17 Core -->
+  <rect x="38" y="294" width="316" height="164" rx="10" fill="#162235" stroke="#10B981" stroke-width="1.2"/>
+  <rect x="38" y="294" width="316" height="28" rx="10" fill="#065F46"/>
+  <rect x="38" y="310" width="316" height="12" fill="#065F46"/>
+  <text x="52" y="313" class="font-sans box-title">Native C++17 NDK Core (libnutriscan_native.so)</text>
+  <text x="52" y="340" class="font-sans box-item">• JNI Bridge: NativeEngine.kt ↔ native-lib.cpp</text>
+  <text x="52" y="360" class="font-sans box-item">• NutriScorer.cpp: 0–100 Score, NOVA 1/3/4 Classification</text>
+  <text x="52" y="380" class="font-sans box-item">• Clinical Filters: Diabetic, Hypertensive, Celiac, Vegan</text>
+  <text x="52" y="400" class="font-sans box-item">• Drug-Nutrient Collisions &amp; Allergen Detection</text>
+  <text x="52" y="420" class="font-sans box-item">• SecurityQueue.cpp: Injection Shield &amp; 8KB Clamp</text>
+  <text x="52" y="440" class="font-sans box-muted">ABIs: arm64-v8a · armeabi-v7a · x86 · x86_64 (-O3)</text>
+
+  <!-- Box 3: SQLite & Offline Vault -->
+  <rect x="38" y="476" width="316" height="146" rx="10" fill="#162235" stroke="#10B981" stroke-width="1.2"/>
+  <rect x="38" y="476" width="316" height="28" rx="10" fill="#047857"/>
+  <rect x="38" y="492" width="316" height="12" fill="#047857"/>
+  <text x="52" y="495" class="font-sans box-title">Local SQLite Vault &amp; Offline Engine</text>
+  <text x="52" y="522" class="font-sans box-item">• NutriDatabase.kt (nutriscan_vault.db, SQLite v2)</text>
+  <text x="52" y="542" class="font-sans box-item">• Tables: meals · recent_scans · app_state</text>
+  <text x="52" y="562" class="font-sans box-item">• NutritionManager.kt: Reactive Calories, Macros, Water</text>
+  <text x="52" y="582" class="font-sans box-item">• NutriScanService.kt: Offline Brand Catalog &amp; OCR Regex</text>
+  <text x="52" y="602" class="font-sans box-muted">HTTP Client: CloudflareClient.kt (OkHttp 4.12 + Coroutines)</text>
+
+  <!-- ==================== MIDDLE COLUMN: CLOUDFLARE ==================== -->
+  <!-- Box 4: Cloudflare Worker -->
+  <rect x="422" y="120" width="282" height="338" rx="10" fill="#162235" stroke="#F59E0B" stroke-width="1.2"/>
+  <rect x="422" y="120" width="282" height="30" rx="10" fill="url(#cfHeader)"/>
+  <rect x="422" y="138" width="282" height="12" fill="url(#cfHeader)"/>
+  <text x="436" y="140" class="font-sans box-title">Cloudflare Worker (worker.js)</text>
+  <text x="436" y="170" class="font-sans box-item" font-weight="700" fill="#FDE68A">Zero-Secret Client Isolation</text>
+  <text x="436" y="190" class="font-sans box-muted">Secrets via env.TOKEN_HARBOR_API_KEY (.dev.vars)</text>
+
+  <line x1="436" y1="204" x2="690" y2="204" stroke="#334155" stroke-width="1"/>
+  <text x="436" y="224" class="font-mono box-item">GET  /health · /api/avatars</text>
+  <text x="436" y="248" class="font-mono box-item">POST /api/ai/chat</text>
+  <text x="436" y="272" class="font-mono box-item">POST /api/food/lookup</text>
+  <text x="436" y="296" class="font-mono box-item">GET  /api/food/search</text>
+  <text x="436" y="320" class="font-mono box-item">POST /api/user/sync</text>
+  <text x="436" y="344" class="font-mono box-item">GET/POST/DEL /api/user/profile</text>
+  <text x="436" y="368" class="font-mono box-item">GET/POST /api/scans · /api/meals</text>
+  <line x1="436" y1="384" x2="690" y2="384" stroke="#334155" stroke-width="1"/>
+
+  <text x="436" y="406" class="font-sans box-item">• CORS + kJ-to-kcal normalization</text>
+  <text x="436" y="426" class="font-sans box-item">• Auto-caches resolved foods into D1</text>
+  <text x="436" y="446" class="font-sans box-muted">Configured via wrangler.toml (DB + AI bindings)</text>
+
+  <!-- Box 5: Cloudflare D1 -->
+  <rect x="422" y="476" width="282" height="146" rx="10" fill="#162235" stroke="#F59E0B" stroke-width="1.2"/>
+  <rect x="422" y="476" width="282" height="28" rx="10" fill="#B45309"/>
+  <rect x="422" y="492" width="282" height="12" fill="#B45309"/>
+  <text x="436" y="495" class="font-sans box-title">Cloudflare D1 SQL (nutriscan-db)</text>
+  <text x="436" y="522" class="font-sans box-item">• users (Google ID, email, avatar)</text>
+  <text x="436" y="542" class="font-sans box-item">• medical_profiles (conditions, Rx, allergies)</text>
+  <text x="436" y="562" class="font-sans box-item">• scans (clinical audit history)</text>
+  <text x="436" y="582" class="font-sans box-item">• meals (daily calorie &amp; macro diary)</text>
+  <text x="436" y="602" class="font-sans box-item">• products (verified barcode &amp; nutrition cache)</text>
+
+  <!-- ==================== RIGHT COLUMN: UPSTREAM ==================== -->
+  <!-- Box 6: Open Food Facts -->
+  <rect x="772" y="120" width="290" height="142" rx="10" fill="#162235" stroke="#3B82F6" stroke-width="1.2"/>
+  <rect x="772" y="120" width="290" height="30" rx="10" fill="url(#aiHeader)"/>
+  <rect x="772" y="138" width="290" height="12" fill="url(#aiHeader)"/>
+  <text x="786" y="140" class="font-sans box-title">Open Food Facts API v2</text>
+  <text x="786" y="170" class="font-sans box-item">• Global barcode product lookup</text>
+  <text x="786" y="190" class="font-sans box-item">• Text search fallback (cgi/search.pl)</text>
+  <text x="786" y="210" class="font-sans box-item">• Returns ingredients, NOVA, Nutri-Score</text>
+  <text x="786" y="232" class="font-sans box-muted">Queried on D1 cache miss by worker.js</text>
+
+  <!-- Box 7: 3-Tier AI Router -->
+  <rect x="772" y="280" width="290" height="342" rx="10" fill="#162235" stroke="#3B82F6" stroke-width="1.2"/>
+  <rect x="772" y="280" width="290" height="30" rx="10" fill="#1D4ED8"/>
+  <rect x="772" y="298" width="290" height="12" fill="#1D4ED8"/>
+  <text x="786" y="300" class="font-sans box-title">3-Tier Edge AI Fallback Router</text>
+
+  <!-- Tier 1 -->
+  <rect x="786" y="324" width="262" height="82" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
+  <text x="798" y="344" class="font-sans box-item" font-weight="700" fill="#38BDF8">Tier 1 (Primary): TokenHarbor AI</text>
+  <text x="798" y="364" class="font-mono box-muted">model: deepseek-v4-flash:free</text>
+  <text x="798" y="382" class="font-sans box-muted">Bearer env.TOKEN_HARBOR_API_KEY</text>
+  <text x="798" y="398" class="font-sans box-muted">Chat, Recipes &amp; Unindexed Food JSON</text>
+
+  <!-- Tier 2 -->
+  <rect x="786" y="420" width="262" height="84" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1"/>
+  <text x="798" y="440" class="font-sans box-item" font-weight="700" fill="#FBBF24">Tier 2 (Secondary): Workers AI</text>
+  <text x="798" y="460" class="font-mono box-muted">@cf/meta/llama-3.2-3b-instruct</text>
+  <text x="798" y="476" class="font-mono box-muted">@cf/meta/llama-3-8b-instruct</text>
+  <text x="798" y="492" class="font-mono box-muted">@cf/mistral/mistral-7b-instruct-v0.2</text>
+
+  <!-- Tier 3 -->
+  <rect x="786" y="518" width="262" height="86" rx="8" fill="#1E293B" stroke="#A78BFA" stroke-width="1"/>
+  <text x="798" y="538" class="font-sans box-item" font-weight="700" fill="#C4B5FD">Tier 3 (Tertiary): Pollinations AI</text>
+  <text x="798" y="558" class="font-mono box-muted">https://text.pollinations.ai/</text>
+  <text x="798" y="576" class="font-mono box-muted">model: openai-fast</text>
+  <text x="798" y="594" class="font-sans box-muted">Zero-downtime anonymous fallback</text>
+
+  <!-- ==================== CONNECTORS & ARROWS ==================== -->
+  <!-- UI <-> C++ JNI -->
+  <line x1="196" y1="276" x2="196" y2="292" stroke="#34D399" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+  <!-- C++ <-> SQLite/Service -->
+  <line x1="196" y1="458" x2="196" y2="474" stroke="#34D399" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Android -> Worker HTTPS -->
+  <path d="M 354 202 L 420 202" fill="none" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+  <rect x="357" y="176" width="60" height="18" rx="4" fill="#0F172A"/>
+  <text x="387" y="189" text-anchor="middle" class="font-sans edge-label" fill="#34D399">HTTPS</text>
+
+  <path d="M 354 550 L 386 550 L 386 332 L 420 332" fill="none" stroke="#34D399" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+  <rect x="358" y="422" width="56" height="18" rx="4" fill="#0F172A"/>
+  <text x="386" y="435" text-anchor="middle" class="font-sans edge-label" fill="#34D399">Sanitized</text>
+
+  <!-- Worker <-> D1 -->
+  <line x1="563" y1="458" x2="563" y2="474" stroke="#FBBF24" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+
+  <!-- Worker -> Open Food Facts -->
+  <path d="M 704 190 L 770 190" fill="none" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <rect x="708" y="166" width="58" height="18" rx="4" fill="#0F172A"/>
+  <text x="737" y="179" text-anchor="middle" class="font-sans edge-label" fill="#60A5FA">REST v2</text>
+
+  <!-- Worker -> AI Router -->
+  <path d="M 704 360 L 770 360" fill="none" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <rect x="706" y="336" width="62" height="18" rx="4" fill="#0F172A"/>
+  <text x="737" y="349" text-anchor="middle" class="font-sans edge-label" fill="#60A5FA">LLM API</text>
+</svg>
